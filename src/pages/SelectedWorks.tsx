@@ -1,3 +1,5 @@
+import RevealText from "@/components/RevealText";
+import Magnetic from "@/components/Magnetic";
 import { useEffect, useRef, useCallback, useState } from "react";
 import { useLenis } from "lenis/react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -99,19 +101,19 @@ const ScrollStackCard = ({ project, index, onOpenModal }: ScrollStackCardProps) 
         <div className="id-brand-group">
           <span className="huge-number">{project.id}</span>
           <div className="client-info">
-            <span className="label">{project.title}</span>
+            <span className="label"><RevealText text={project.title} /></span>
             <span className="client-name">{project.stack}</span>
           </div>
         </div>
 
-        <StarBorder
+        <Magnetic><StarBorder
           as="button"
           onClick={() => onOpenModal(project)}
           className="live-btn-star hover:opacity-80 transition-opacity cursor-pointer"
           color={project.id === "001" ? "#ffffff, #cccccc" : `${project.bgColor}, ${project.bgColor}`}
         >
           {project.cta}
-        </StarBorder>
+        </StarBorder></Magnetic>
       </div>
 
       <div className="content-grid">
@@ -365,6 +367,27 @@ const SelectedWorks = () => {
     }
   });
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const wasStopped = lenis?.isStopped;
+    root.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      root.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      if (!wasStopped) lenis?.start();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedProject, lenis]);
+
   const cachePositions = useCallback(() => {
     setReady(false);
     const cards = Array.from(document.querySelectorAll('.scroll-stack-card')) as HTMLElement[];
@@ -427,13 +450,13 @@ const SelectedWorks = () => {
   }, [calculateAndRender]);
 
   return (
-    <section className="min-h-screen bg-black text-white font-sans relative">
-      <div className="w-full h-[25vh] md:h-[25vh] lg:h-[70vh] border-b border-white/20 overflow-hidden flex items-center relative z-10 bg-black">
+    <section className="practice-section min-h-screen bg-[var(--surface-paper)] text-[var(--ink)] font-sans relative">
+      <div className="w-full h-[25vh] md:h-[25vh] lg:h-[70vh] border-b border-black/15 overflow-hidden flex items-center relative z-10 bg-[var(--surface-paper)]">
         <div className="marquee-selected-works">
           <div className="marquee-selected-works__track">
             {[0, 1, 2, 3].map((blockIndex) => (
               <div key={blockIndex} className="marquee-selected-works__segment" aria-hidden={blockIndex > 0 ? "true" : undefined}>
-                <span className="marquee-selected-works__text">Áreas de Atuação</span>
+                <span className="marquee-selected-works__text"><RevealText text="Áreas de Atuação" /></span>
                 <span className="marquee-selected-works__dash">—</span>
               </div>
             ))}
@@ -453,7 +476,7 @@ const SelectedWorks = () => {
       <div ref={kineticWheelRef} className="kinetic-wheel pointer-events-none" style={{
         position: 'fixed',
         top: isMobile ? '50%' : 'auto',
-        bottom: isMobile ? 'auto' : '-18vh',
+        bottom: isMobile ? 'auto' : '4vh',
         left: '0',
         width: '100vw',
         height: isMobile ? '100vw' : 'auto',
@@ -467,10 +490,10 @@ const SelectedWorks = () => {
           <svg viewBox="0 0 1500 2000" className="w-full h-full" style={{ overflow: 'visible' }}>
             <defs>
               <linearGradient id="line-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-                <stop offset="15%" stopColor="rgba(255,255,255,0.7)" />
-                <stop offset="85%" stopColor="rgba(255,255,255,0.7)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+                <stop offset="0%" stopColor="rgba(21,21,21,0)" />
+                <stop offset="15%" stopColor="rgba(21,21,21,0.7)" />
+                <stop offset="85%" stopColor="rgba(21,21,21,0.7)" />
+                <stop offset="100%" stopColor="rgba(21,21,21,0)" />
               </linearGradient>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="8" result="coloredBlur" />
@@ -493,17 +516,17 @@ const SelectedWorks = () => {
             />
 
             <g ref={figureGroupRef}>
-              <text ref={textAnalyzeRef} x="750" y="150" fill="#ffffff" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">CONSULTA</text>
-              <circle cx="750" cy="250" r="15" fill="#ffffff" filter="url(#glow)" />
+              <text ref={textAnalyzeRef} x="750" y="150" fill="#151515" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">CONSULTA</text>
+              <circle cx="750" cy="250" r="15" fill="#151515" filter="url(#glow)" />
 
-              <text ref={textDesignRef} x="250" y="700" fill="#ffffff" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ANÁLISE</text>
-              <circle cx="250" cy="800" r="15" fill="#ffffff" filter="url(#glow)" />
+              <text ref={textDesignRef} x="250" y="700" fill="#151515" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ANÁLISE</text>
+              <circle cx="250" cy="800" r="15" fill="#151515" filter="url(#glow)" />
 
-              <text ref={textBuildRef} x="1250" y="1250" fill="#ffffff" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ESTRATÉGIA</text>
-              <circle cx="1250" cy="1350" r="15" fill="#ffffff" filter="url(#glow)" />
+              <text ref={textBuildRef} x="1250" y="1250" fill="#151515" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ESTRATÉGIA</text>
+              <circle cx="1250" cy="1350" r="15" fill="#151515" filter="url(#glow)" />
 
-              <text ref={textDeliverRef} x="750" y="1800" fill="#ffffff" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ATUAÇÃO</text>
-              <circle cx="750" cy="1900" r="20" fill="#ffffff" filter="url(#glow)" />
+              <text ref={textDeliverRef} x="750" y="1800" fill="#151515" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: '100px', opacity: 0.3 }} textAnchor="middle" dy=".3em">ATUAÇÃO</text>
+              <circle cx="750" cy="1900" r="20" fill="#151515" filter="url(#glow)" />
             </g>
           </svg>
         ) : (
@@ -515,7 +538,7 @@ const SelectedWorks = () => {
               { text: 'ESTRATÉGIA', offset: '62%' }, { text: '●', offset: '73%' },
               { text: 'ATUAÇÃO', offset: '85%' },
             ].map((item, i) => (
-              <text key={i} fill="#ffffff" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: item.text === '●' ? '50px' : '100px', textTransform: 'uppercase' }} dy={item.text === '●' ? '-18' : '0'}>
+              <text key={i} fill="#151515" style={{ fontFamily: 'sans-serif', fontWeight: 800, fontSize: item.text === '●' ? '50px' : '100px', textTransform: 'uppercase' }} dy={item.text === '●' ? '-18' : '0'}>
                 <textPath href="#arc-path" startOffset={item.offset} textAnchor="middle">{item.text}</textPath>
               </text>
             ))}
@@ -539,20 +562,27 @@ const SelectedWorks = () => {
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent="true"
-              className="bg-[#050505] border border-white/10 shadow-2xl p-8 md:p-12 max-w-3xl w-full max-h-[85vh] overflow-y-auto relative rounded-xl text-white flex flex-col no-scrollbar"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="practice-dialog-title"
+              className="practice-dialog bg-[#050505] border border-white/10 shadow-2xl p-6 max-w-4xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain relative rounded-xl text-white flex flex-col no-scrollbar"
             >
               <button 
-                onClick={() => setSelectedProject(null)} 
+                onClick={() => setSelectedProject(null)}
+                aria-label="Fechar detalhes"
                 className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors group p-2 bg-white/5 hover:bg-white/10 rounded-full"
               >
                 <X size={20} className="group-hover:rotate-90 transition-transform duration-300" />
               </button>
               
-              <h2 className="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tighter cursor-default">
+              <h2 id="practice-dialog-title" className="text-3xl md:text-5xl font-black mb-6 pr-10 uppercase tracking-tighter cursor-default">
                 {selectedProject.title.split('').map((char, index) => (
                   <motion.span 
                     key={index}
-                    whileHover={{ scale: 1.2, color: selectedProject.bgColor }}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: index * 0.025 }}
+                    whileHover={{ scale: 1.2, color: "#e2c49b" }}
                     className="inline-block transition-colors duration-200"
                   >
                     {char === ' ' ? '\u00A0' : char}
@@ -560,7 +590,7 @@ const SelectedWorks = () => {
                 ))}
               </h2>
               
-              <div className="space-y-8 text-sm md:text-base text-white/70 leading-relaxed font-light mt-2">
+              <div className="space-y-6 text-sm md:text-base text-white/70 leading-relaxed font-light mt-2">
                 <p className="text-white text-lg md:text-xl font-medium leading-snug">
                   {selectedProject.details.intro}
                 </p>
@@ -568,9 +598,9 @@ const SelectedWorks = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {selectedProject.details.sections.map((sec, idx) => (
                     <div key={idx} className="group">
-                      <h3 className="text-white font-bold mb-3 uppercase tracking-widest text-xs group-hover:text-primary transition-colors flex items-center gap-2">
+                      <h3 className="text-white font-bold mb-3 uppercase tracking-widest text-xs group-hover:text-[#e2c49b] transition-colors flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: selectedProject.bgColor }}></span>
-                        {sec.subtitle}
+                        <RevealText text={sec.subtitle} />
                       </h3>
                       <p className="opacity-80 group-hover:opacity-100 transition-opacity">{sec.text}</p>
                     </div>

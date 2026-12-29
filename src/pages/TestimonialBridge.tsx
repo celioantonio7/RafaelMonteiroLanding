@@ -167,7 +167,7 @@ const TestimonialBridge = () => {
     });
 
     return (
-        <section ref={sectionRef} className="relative bg-black text-white" style={{ minHeight: '320vh' }}>
+        <section ref={sectionRef} className="relative bg-[var(--surface-dark)] text-white" style={{ minHeight: '320vh' }}>
             <div id="testimonials" style={{ position: 'absolute', top: '120vh', left: 0, height: '1px', width: '1px', pointerEvents: 'none' }} />
             <div
                 ref={svgContainerRef}
@@ -205,7 +205,7 @@ const TestimonialBridge = () => {
                 height: `${CIRCLE_SIZE}px`,
                 marginLeft: `-${CIRCLE_SIZE / 2}px`,
                 marginTop: `-${CIRCLE_SIZE / 2}px`,
-                background: 'black',
+                background: 'var(--surface-dark)',
                 border: '2px solid white',
                 borderRadius: '50%', // Circle mask
                 visibility: 'hidden',

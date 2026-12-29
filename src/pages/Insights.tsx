@@ -1,3 +1,4 @@
+import RevealText from "@/components/RevealText";
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -32,14 +33,14 @@ const Insights = () => {
       initial="initial"
       animate="animate"
       exit="exit"
-      className="min-h-screen bg-[#050505] text-white pt-24 pb-32"
+      className="min-h-screen bg-[var(--surface-paper)] text-[var(--ink)] pt-24 pb-32"
     >
       {/* Glassmorphism Header */}
       <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 flex items-center shadow-2xl">
+        <div className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-full px-2 py-2 flex items-center shadow-2xl">
           <Link 
             to="/" 
-            className="flex items-center gap-2 px-6 py-2 rounded-full hover:bg-white/10 transition-colors text-white/80 hover:text-white font-medium text-sm"
+            className="flex items-center gap-2 px-6 py-2 rounded-full hover:bg-black/5 transition-colors text-black/70 hover:text-black font-medium text-sm"
           >
             <ArrowLeft size={16} />
             Voltar ao Site
@@ -54,14 +55,12 @@ const Insights = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
             className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6"
-          >
-            Radar Jurídico
-          </motion.h1>
+          ><RevealText text={"Radar Jurídico"} /></motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-white/60 max-w-2xl mx-auto text-lg"
+            className="text-black/65 max-w-2xl mx-auto text-lg"
           >
             Análises, artigos e inteligência estratégica sobre os movimentos mais recentes da legislação brasileira e seus impactos corporativos.
           </motion.p>
@@ -73,14 +72,14 @@ const Insights = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`relative px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-colors duration-300 ${
-                activeCategory === cat ? 'text-[#050505]' : 'text-white/70 hover:text-white'
+              className={`relative isolate px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-colors duration-300 ${
+                activeCategory === cat ? 'text-white' : 'text-black/65 hover:text-black'
               }`}
             >
               {activeCategory === cat && (
                 <motion.div
                   layoutId="activeCategory"
-                  className="absolute inset-0 bg-white rounded-full -z-10"
+                  className="absolute inset-0 bg-[var(--surface-dark)] rounded-full -z-10"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
@@ -119,11 +118,11 @@ const Insights = () => {
                     </div>
                   </div>
                   <div className="space-y-4">
-                    <p className="text-white/40 text-sm font-mono">{post.date}</p>
+                    <p className="text-black/55 text-sm font-mono">{post.date}</p>
                     <h3 className="text-xl md:text-2xl font-bold leading-tight group-hover:text-primary transition-colors">
-                      {post.title}
+                      <RevealText text={post.title} />
                     </h3>
-                    <p className="text-white/60 text-sm leading-relaxed line-clamp-3">
+                    <p className="text-black/65 text-sm leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>

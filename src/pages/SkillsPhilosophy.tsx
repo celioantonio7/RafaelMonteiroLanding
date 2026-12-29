@@ -1,66 +1,84 @@
-import { motion } from "framer-motion";
-import FlowingMenu from "./FlowingMenu";
+import { useLayoutEffect, useRef, useState } from "react";
+import { useMotionValueEvent, useReducedMotion, motion, type MotionValue } from "framer-motion";
+import "./SkillsPhilosophy.css";
 
-const skillCategories = [
-  {
-    link: "#",
-    text: "Personalizado",
-    items: [
-      { name: "Estratégia Própria", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" },
-      { name: "Análise Técnica", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" }
-    ]
-  },
-  {
-    link: "#",
-    text: "Comunicação",
-    items: [
-      { name: "Cenário Claro", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" },
-      { name: "Alternativas", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" }
-    ]
-  },
-  {
-    link: "#",
-    text: "Prevenção",
-    items: [
-      { name: "Gestão de Riscos", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" },
-      { name: "Segurança", url: "https://upload.wikimedia.org/wikipedia/commons/5/52/Free_logo.svg" }
-    ]
-  }
+const lawyers = [
+  { name: "Dr. Rafael Monteiro", initials: "RM", image: "t1.webp", specialty: "Sócio-Fundador", color: "#8c795a", facts: ["Sócio-Fundador", "Contencioso corporativo", "Visão estratégica", "Mais de 15 anos de atuação em contencioso de alta complexidade corporativa.", "Estratégia jurídica alinhada ao cenário e aos interesses de cada cliente."] },
+  { name: "Dra. Helena Valença", initials: "HV", image: "t2.webp", specialty: "Direito Empresarial", color: "#525f67", facts: ["Sócia — Direito Empresarial", "Fusões e aquisições", "Análise técnica e planejamento", "Especialista em fusões, aquisições e estruturação societária.", "Estruturação societária com atenção aos riscos e às oportunidades do negócio."] },
+  { name: "Dr. Arthur Lemos", initials: "AL", image: "t3.webp", specialty: "Contratos", color: "#746d58", facts: ["Head de Contratos", "Segurança contratual", "Prevenção e precisão", "Foco rigoroso na mitigação de riscos estruturais e segurança jurídica para grandes contas.", "Contratos claros e bem estruturados para proteger relações de longo prazo."] },
+  { name: "Dra. Beatriz Alcântara", initials: "BA", image: "t4.webp", specialty: "Direito Civil", color: "#66576b", facts: ["Associada Sênior — Direito Civil", "Conflitos patrimoniais", "Diálogo e negociação", "Atuação na resolução de conflitos patrimoniais e negociações de alta complexidade.", "Caminhos jurídicos para decisões patrimoniais mais seguras."] },
 ];
+const labels = ["Atuação", "Especialidade", "Abordagem", "Sobre", "Foco"];
 
-const SkillsPhilosophy = () => {
-  return (
-    // Unified layout using justify-center on all breakpoints to keep elements seamlessly grouped
-    <section className="min-h-screen bg-white text-black font-sans flex flex-col justify-center">
-      <div className="w-full px-6 md:px-12 lg:px-16 pt-24 pb-12 md:pt-12 md:pb-12 bg-white z-10 md:flex-shrink-0">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="grid grid-cols-1 md:grid-cols-5 gap-y-8"
-        >
-          <div className="md:col-span-1">
-            <h2 className="text-xs font-bold uppercase tracking-widest">Diferenciais</h2>
-          </div>
-          <div className="md:col-span-4">
-            <blockquote className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-black uppercase leading-tight">
-              “Seu próximo passo merece uma decisão segura.”
-            </blockquote>
-            <p className="mt-6">— Dr. Rafael Monteiro</p>
-          </div>
-        </motion.div>
-      </div>
+export default function SkillsPhilosophy({ progress }: { progress: MotionValue<number> }) {
+  const [active, setActive] = useState(0);
+  const [size, setSize] = useState({ width: 1440, height: 900 });
+  const root = useRef<HTMLElement>(null);
+  const lockedUntil = useRef(0);
+  const activeRef = useRef(0);
+  const reduced = useReducedMotion();
+  const choose = (index: number) => { activeRef.current = index; setActive(index); };
+  useMotionValueEvent(progress, "change", value => {
+    if (performance.now() < lockedUntil.current) return;
+    const current = activeRef.current;
+    // Small deadband prevents repeated swaps when a wheel/touch gesture settles at a boundary.
+    if (value >= (current + 1) / 4 + .008 || value < current / 4 - .008)
+      choose(Math.min(3, Math.max(0, Math.floor(value * 4))));
+  });
+  useLayoutEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-      <div className="w-full border-t border-black relative overflow-hidden">
-        <FlowingMenu
-          items={skillCategories}
-          speed={3}
-          marqueeBgColor="#000000"
-        />
-      </div>
-    </section>
-  );
-};
+  const { width: w, height: h } = size;
+  const mobile = w < 900;
+  const nx = w * (mobile ? .27 : .5), ny = h * (mobile ? .8 : .62);
+  const radius = mobile ? 48 : 75;
+  const tile = mobile ? w * .4 : Math.min(260, w * .18);
+  const cx = w * (mobile ? .54 : .66), cy = ny - tile / 2;
+  const bw = mobile ? w - 32 : Math.min(320, w * .24);
+  const heights = mobile ? [43, 43, 43, 68, 68] : [54, 54, 54, 92, 92];
+  const gap = mobile ? 6 : 14;
+  const total = heights.reduce((a, b) => a + b, 0) + gap * 4;
+  const bx = mobile ? 16 : w * .33 - bw;
+  const start = mobile ? h * .23 : ny - total / 2;
+  const tops = heights.map((_, index) => start + heights.slice(0, index).reduce((a, b) => a + b, 0) + gap * index);
+  const current = lawyers[active];
 
-export default SkillsPhilosophy;
+  return <section ref={root} className="difference-experience" data-stage={active} aria-label="Diferenciais e atuação da equipe">
+    <header className="difference-heading"><p>Diferenciais</p><h2>Seu próximo passo merece<br className="difference-mobile-break" /> uma decisão segura.</h2></header>
+    <svg className="difference-connections" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      {!mobile && tops.map((top, i) => {
+        const x = bx + bw, y = top + heights[i] / 2, end = nx - radius, mid = (x + 22 + end) / 2;
+        return <g key={i}><path d={`M ${x} ${y} H ${x + 22} C ${mid} ${y}, ${mid} ${ny}, ${end} ${ny}`} /><circle cx={x} cy={y} r="2.5" /></g>;
+      })}
+      {mobile && <g><path d={`M ${w / 2} ${tops[4] + heights[4] + 6} C ${w / 2} ${tops[4] + heights[4] + 60}, ${nx} ${ny - 120}, ${nx} ${ny - radius}`} /><circle cx={w / 2} cy={tops[4] + heights[4] + 6} r="3" /></g>}
+      <path d={mobile ? `M ${nx + radius} ${ny} L ${cx} ${ny}` : `M ${nx + radius} ${ny} C ${nx + 140} ${ny}, ${cx - 80} ${ny}, ${cx} ${ny}`} />
+      {!mobile && <circle cx={cx} cy={ny} r="3" />}
+    </svg>
+    {labels.map((label, i) => <div key={label} className="difference-bubble" style={{ left: bx, top: tops[i], width: bw, height: heights[i] }}>
+      {lawyers.map((lawyer, j) => <div key={lawyer.name} className="difference-bubble-text" aria-hidden={j !== active}
+        style={{ opacity: j === active ? 1 : 0, transform: `translateX(${j === active || reduced ? 0 : -10}px)`, transitionDelay: `${i * .04}s` }}>
+        <small>{label}</small><p>{lawyer.facts[i]}</p>
+      </div>)}
+    </div>)}
+    <div className="difference-node" style={{ left: nx, top: ny, width: radius * 2, height: radius * 2 }}>
+      <div className="difference-halo" aria-hidden="true" /><div className="difference-node-disc" />
+      <div className="difference-portraits">{lawyers.map((lawyer, i) => <img key={lawyer.image} src={`${import.meta.env.BASE_URL}${lawyer.image}`} alt={i === active ? lawyer.name : ""} aria-hidden={i !== active} style={{ opacity: i === active ? 1 : 0, transform: `scale(${i === active ? 1.02 : .96})` }} />)}</div>
+    </div>
+    <span className="difference-count" style={{ left: mobile ? 20 : cx, top: mobile ? h * .93 : cy - 30 }}>0{active + 1} / 04 · {current.initials}</span>
+    <div className="difference-deck" style={{ left: cx, top: cy, width: tile, height: tile }}>
+      {lawyers.map((lawyer, i) => <article className="difference-tile" key={lawyer.name} aria-hidden={i !== active}
+        style={{ opacity: i === active ? 1 : 0, transform: `translateY(${reduced ? 0 : (i - active) * (mobile ? 30 : 40)}px) scale(${i === active || mobile ? 1 : .9})` }}>
+        <div className="difference-monogram" style={{ color: lawyer.color }} aria-hidden="true">{lawyer.initials}</div>
+        <h3>{lawyer.name}</h3><p>{lawyer.specialty}</p>
+      </article>)}
+    </div>
+    <button className="difference-next" style={{ left: w * .5 - 22, top: h * (mobile ? .93 : .9) - 22 }} aria-label="Ver próximo advogado"
+      onClick={() => { lockedUntil.current = performance.now() + 2500; choose((activeRef.current + 1) % 4); }}>›</button>
+    <div className="difference-progress" aria-hidden="true"><motion.div style={{ scaleX: progress }} /></div>
+  </section>;
+}

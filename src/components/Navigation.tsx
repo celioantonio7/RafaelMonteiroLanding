@@ -1,3 +1,4 @@
+import Magnetic from "@/components/Magnetic";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -103,9 +104,9 @@ const Navigation = () => {
         className="fixed top-6 right-6 md:top-8 md:right-10 z-[200]"
         style={{ transform: "translateZ(0)", willChange: "transform" }}
       >
-        <button
+        <Magnetic><button
           onClick={() => setOpen((v) => !v)}
-          className="flex flex-col items-center justify-center gap-[5px] w-14 h-14 md:w-16 md:h-16 rounded-full bg-black transition-colors duration-300 relative"
+          className="flex flex-col items-center justify-center gap-[5px] w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/70 backdrop-blur-md transition-colors duration-300 relative"
           style={{
             boxShadow: "0 0 0 1px rgba(255, 255, 255, 0.6)",
             WebkitFontSmoothing: "antialiased",
@@ -133,7 +134,7 @@ const Navigation = () => {
             className="absolute block h-[1.5px] w-[22px] bg-white origin-center"
             style={{ bottom: "35%" }}
           />
-        </button>
+        </button></Magnetic>
       </div>
 
       <AnimatePresence>

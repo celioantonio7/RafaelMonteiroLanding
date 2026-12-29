@@ -1,7 +1,8 @@
+import RevealText from "@/components/RevealText";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import AnimatedLogo from "@/components/AnimatedLogo";
+import FooterWordmark from "@/components/FooterWordmark";
 
 const Footer = () => {
   const footerRef = useRef<HTMLElement>(null);
@@ -42,7 +43,7 @@ const Footer = () => {
   const lastName = decodedName.split(" ").pop() || "Monteiro";
 
   return (
-    <footer ref={footerRef} className="bg-black text-white font-sans pt-12 md:pt-20 border-t border-white h-screen flex flex-col">
+    <footer ref={footerRef} className="bg-[var(--surface-dark)] text-white font-sans pt-12 md:pt-20 border-t border-white h-screen flex flex-col">
 
       {/* Top Section: Info Grid */}
       <motion.div
@@ -54,9 +55,7 @@ const Footer = () => {
       >
         {/* Column 1: IDENTIFICATION */}
         <motion.div variants={itemVariants} className="flex flex-col gap-1">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80">
-            Contato
-          </h3>
+          <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80"><RevealText text={"Contato"} /></h3>
           <p className="font-sans text-xs md:text-sm font-medium uppercase tracking-wide leading-relaxed">
             {lastName} Advocacia
           </p>
@@ -70,9 +69,7 @@ const Footer = () => {
 
         {/* Column 2: CHANNELS */}
         <motion.div variants={itemVariants} className="flex flex-col gap-1">
-          <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80">
-            Links
-          </h3>
+          <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80"><RevealText text={"Links"} /></h3>
           <div className="flex flex-col gap-2">
             <Link
               to="/insights"
@@ -108,9 +105,7 @@ const Footer = () => {
         {/* Column 3: COLOPHON + YEAR */}
         <motion.div variants={itemVariants} className="flex flex-col h-full justify-between">
           <div className="flex flex-col gap-1">
-            <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80">
-              Informação Institucional
-            </h3>
+            <h3 className="font-sans text-xs font-bold uppercase tracking-widest mb-4 text-white/80"><RevealText text={"Informação Institucional"} /></h3>
             <p className="font-sans text-xs md:text-sm font-medium uppercase tracking-wide text-white/60">
               Os dados apresentados neste site são puramente demonstrativos/fictícios.
             </p>
@@ -132,7 +127,7 @@ const Footer = () => {
         className="w-full flex-1 flex flex-col justify-center items-center overflow-hidden select-none pb-4"
       >
         <h1 className="font-sans font-black text-[15vw] lg:text-[18vw] leading-[0.8] text-white uppercase tracking-tighter flex items-start truncate max-w-full px-4">
-          {lastName}
+          <FooterWordmark text={lastName.toUpperCase()} />
           <span className="text-xl md:text-4xl lg:text-6xl font-medium mt-[2vw] ml-1 opacity-60">
             ®
           </span>

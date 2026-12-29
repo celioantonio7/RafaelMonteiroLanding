@@ -1,193 +1,123 @@
-import { Suspense, useRef, useEffect, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useGLTF, Environment, Html, useProgress } from '@react-three/drei';
-import * as THREE from 'three';
-import { Signature } from "@/components/ui/signature";
-import { useInView } from 'framer-motion';
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { useInView } from "framer-motion";
+import * as THREE from "three";
 
-function Loader() {
-  const { progress } = useProgress();
-  return (
-    <Html center>
-      <div className="flex flex-col items-center justify-center gap-2 pointer-events-none">
-        <div className="w-10 h-10 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-      </div>
-    </Html>
-  );
-}
+type StatueMotion = {
+  pointer: THREE.Vector2;
+  reduced: boolean;
+};
 
-function Model(props: any) {
-  // Try loading the model. Ensure the space in the filename is handled by the browser.
-  const gltf = useGLTF(`${import.meta.env.BASE_URL}estatua-draco.glb`);
+function Model({ motion, onReady }: { motion: RefObject<StatueMotion>; onReady: () => void }) {
+  const { scene } = useGLTF(`${import.meta.env.BASE_URL}estatua-hero.glb`, `${import.meta.env.BASE_URL}draco/`);
+  const model = useMemo(() => scene.clone(true), [scene]);
   const group = useRef<THREE.Group>(null);
-  
-  // Apply a sophisticated metallic material to all meshes in the model
+  const viewport = useThree((state) => state.viewport);
+  const isNarrow = viewport.aspect < 0.8;
+  const framing = useMemo(() => {
+    model.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(model, true);
+    return {
+      center: box.getCenter(new THREE.Vector3()).negate(),
+      scale: 8.0 / box.getSize(new THREE.Vector3()).y,
+    };
+  }, [model]);
+
+  useEffect(() => { onReady(); }, [onReady]);
+
   useEffect(() => {
-    // Material Prata Padrão (Corpo/Vestido)
-    const silverMaterial = new THREE.MeshStandardMaterial({
-      color: '#ffffff',
-      metalness: 0.9,
-      roughness: 0.3,
+    const silver = new THREE.MeshStandardMaterial({ color: "#e7e7e5", metalness: 0.85, roughness: 0.3 });
+    const gold = new THREE.MeshStandardMaterial({ color: "#c5b38c", metalness: 0.9, roughness: 0.25 });
+    model.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return;
+      const accent = /sword|espada|blade|scale|balanca|peso|blind|faixa|mask|hair|cabelo|rope|corda|fio/i.test(child.name);
+      child.material = accent ? gold : silver;
+      child.matrixAutoUpdate = false;
+      child.updateMatrix();
     });
+    return () => { silver.dispose(); gold.dispose(); };
+  }, [model]);
 
-    // Material Dourado (Espada, Balança, Faixa, Cabelo, Corda)
-    const goldMaterial = new THREE.MeshStandardMaterial({
-      color: '#C5A880',
-      metalness: 1.0,
-      roughness: 0.15,
-    });
-
-    gltf.scene.traverse((child) => {
-      if (child instanceof THREE.Mesh) {
-        const mesh = child as THREE.Mesh;
-        const name = child.name.toLowerCase();
-        
-        // Vamos imprimir os nomes no console para descobrirmos os nomes exatos caso a cor não pegue.
-        console.log("Mesh encontrada na estátua:", child.name);
-
-        // Verifica se o nome da parte contém alguma dessas palavras chaves em Inglês ou Português
-        if (
-          name.includes('sword') || name.includes('espada') || name.includes('blade') ||
-          name.includes('scale') || name.includes('balanca') || name.includes('peso') ||
-          name.includes('blind') || name.includes('faixa') || name.includes('mask') ||
-          name.includes('hair') || name.includes('cabelo') ||
-          name.includes('rope') || name.includes('corda') || name.includes('fio')
-        ) {
-          mesh.material = goldMaterial;
-        } else {
-          mesh.material = silverMaterial;
-        }
-        
-        // Disable auto-update for children to save CPU matrix calculations
-        mesh.matrixAutoUpdate = false;
-        mesh.updateMatrix();
-      }
-    });
-  }, [gltf.scene]);
-
-  useFrame((state) => {
-    if (!group.current) return;
-    
-    // Lemos o quanto a tela já rolou para baixo (em pixels)
-    const scrollY = window.scrollY;
-    
-    // Converte o scroll em rotação: 
-    // Começa em 0 e vai até Math.PI/6 (que é o ângulo exato para ela ficar de frente)
-    // Aos 100 pixels de rolagem, o giro já se completa (MUITO mais rápido).
-    const scrollRotation = Math.min(scrollY / 100, 1) * (Math.PI / 6);
-    
-    // Se o mouse estiver do lado direito da tela, consideramos "hover".
-    // Isso evita o uso de "Raycaster", que é o que causa o travamento gigantesco.
-    const isHovered = state.pointer.x > 0.2;
-    
-    // Caso contrário, usamos a rotação base (-Math.PI/6) somada à rotação do scroll.
-    const baseRotation = isHovered ? 0 : (-Math.PI / 6 + scrollRotation);
-    
-    // E somamos a leve rotação baseada no mouse APENAS se estiver com o mouse em cima
-    const targetX = baseRotation + (isHovered ? (state.pointer.x * Math.PI) / 8 : 0); 
-    const targetY = isHovered ? (state.pointer.y * Math.PI) / 10 : 0;
-    
-    // Aumentamos a velocidade do 'lerp' de 0.05 para 0.08 para ela responder mais rápido
-    group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetX, 0.08);
-    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -targetY, 0.08);
+  useFrame((_, delta) => {
+    if (!group.current || !motion.current) return;
+    const { pointer, reduced } = motion.current;
+    const targetY = reduced ? 0 : pointer.x * 0.2;
+    const targetX = reduced ? 0 : -pointer.y * 0.08;
+    const smoothing = reduced ? 1 : 1 - Math.exp(-delta * 5);
+    group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, smoothing);
+    group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, smoothing);
   });
 
   return (
-    <group ref={group} {...props} dispose={null}>
-      <primitive object={gltf.scene} />
+    <group name="justice-statue" ref={group} position={[isNarrow ? 0.42 : 0, -0.78, 0]} scale={framing.scale * (isNarrow ? 0.9 : 1)} rotation={[0, 0, 0]} dispose={null}>
+      <group position={framing.center}><primitive object={model} /></group>
     </group>
   );
 }
 
-// Preload the model in the background
-useGLTF.preload(`${import.meta.env.BASE_URL}estatua-draco.glb`);
 
 export default function JusticeStatue() {
   const [mount3D, setMount3D] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [dpr, setDpr] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
-  
-  // O hook useInView detecta quando a seção principal (Hero) sai da tela.
-  // Assim podemos pausar o motor 3D e economizar 100% de processamento.
+  const motion = useRef<StatueMotion>({ pointer: new THREE.Vector2(), reduced: false });
   const isInView = useInView(containerRef);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    // Start the real 3D scene after the hero copy has had a chance to paint.
+    setDpr(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
+    let idleId: number | undefined;
+    const timer = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(() => setMount3D(true), { timeout: 1200 });
+      else setMount3D(true);
+    }, 700);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+    };
   }, []);
 
   useEffect(() => {
-    // Atrasamos a renderização da placa de vídeo em 5.5 segundos.
-    // Isso garante que a Assinatura vai desenhar 100% fluida, 
-    // e o Canvas só vai travar o navegador quando a tela já estiver livre e limpa!
-    const timer = setTimeout(() => {
-      setMount3D(true);
-    }, 5500);
-    return () => clearTimeout(timer);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => { motion.current.reduced = preference.matches; };
+    const trackPointer = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      motion.current.pointer.set((event.clientX / window.innerWidth) * 2 - 1, 1 - (event.clientY / window.innerHeight) * 2);
+    };
+    const resetPointer = () => motion.current.pointer.set(0, 0);
+    const onPointerOut = (event: PointerEvent) => { if (!event.relatedTarget) resetPointer(); };
+    updatePreference();
+    window.addEventListener("blur", resetPointer);
+    window.addEventListener("pointerout", onPointerOut);
+    preference.addEventListener("change", updatePreference);
+    window.addEventListener("pointermove", trackPointer, { passive: true });
+    return () => {
+      window.removeEventListener("blur", resetPointer);
+      window.removeEventListener("pointerout", onPointerOut);
+      preference.removeEventListener("change", updatePreference);
+      window.removeEventListener("pointermove", trackPointer);
+    };
   }, []);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 z-0 pointer-events-none" style={{ width: '100%', height: '100%' }}>
-      
-      {/* Background Shader da Paper Design com Máscara */}
-      {/* Usamos um WebkitMaskImage para fazer o Shader sumir suavemente do lado esquerdo (onde fica o texto) e aparecer só do lado direito (onde fica a estátua) */}
-      <div 
-        className="absolute inset-0 z-0 pointer-events-none opacity-90"
-        style={{
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 40%, black 80%, black 100%)',
-          maskImage: 'linear-gradient(to right, transparent 0%, transparent 40%, black 80%, black 100%)'
-        }}
-      >
-        {/* Fundo preto base */}
-        <div className="absolute inset-0 bg-[#050505]" />
-        
-        {/* Luz pulsante laranja usando gradiente CSS puro (sem blur para não pesar GPU) */}
-        <div className="absolute inset-0 flex items-center justify-end">
-          <div 
-            className="w-[1200px] h-[1200px] rounded-full opacity-60"
-            style={{
-              background: 'radial-gradient(circle, rgba(255,123,0,0.45) 0%, rgba(255,123,0,0) 70%)',
-              transform: 'translate(20%, 0)',
-              animation: 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite'
-            }}
-          />
-        </div>
-        
-        {/* Camada de ruído estático super leve */}
-        <div 
-          className="absolute inset-0 opacity-[0.25] mix-blend-overlay pointer-events-none"
-          style={{ 
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` 
-          }}
-        />
-      </div>
-
+    <div ref={containerRef} className="absolute inset-0 pointer-events-none">
+      {!ready && <div className="hero-statue-placeholder" aria-hidden="true">§</div>}
       {mount3D && (
-        <Canvas 
-          frameloop={isInView ? "always" : "never"}
-          camera={{ position: [0, 0, 10], fov: 45 }} 
-          dpr={1} 
-          eventSource={document.body} 
-          eventPrefix="client"
-        >
-          {/* Base Ambient Light */}
-          <ambientLight intensity={0.1} />
-          
-          {/* Cinematic Studio Lighting Setup */}
-          {/* Main Key Light (White) - Removido castShadow para dobrar a performance */}
-          <spotLight position={[10, 10, 10]} angle={0.3} penumbra={1} intensity={2} color="#ffffff" />
-          
-          {/* Rim Light (Navy Blue) to separate from background */}
-          <spotLight position={[-15, 5, -10]} angle={0.3} penumbra={1} intensity={3} color="#4246ce" />
-          
-          {/* Fill Light (Muted Gold) for warmth */}
-          <spotLight position={[10, -5, 5]} angle={0.3} penumbra={1} intensity={1.5} color="#C5A880" />
-          
+        <Canvas frameloop={isInView ? "always" : "never"} camera={{ position: [0, 0, 10], fov: 45 }}
+          dpr={dpr} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} onCreated={({ gl }) => gl.setClearColor(0x000000, 0)} style={{ pointerEvents: "none" }}>
+          <ambientLight intensity={0.7} />
+          <spotLight position={[6, 8, 10]} angle={0.5} penumbra={1} intensity={20} color="#ffffff" />
+          <spotLight position={[-6, 3, -5]} angle={0.5} penumbra={1} intensity={15} color="#e6e9ed" />
+          <directionalLight position={[-3, 2, 5]} intensity={2} color="#fff8ec" />
           <Suspense fallback={null}>
-            <Model position={[isMobile ? 1.5 : 5.5, isMobile ? -1.0 : -2.5, 0]} scale={isMobile ? 5.5 : 8} />
-            <Environment preset="studio" />
+            <Model motion={motion} onReady={() => setReady(true)} />
+            <Environment resolution={128}>
+              <Lightformer intensity={4} color="#fff" position={[0, 5, -8]} scale={[12, 8, 1]} />
+              <Lightformer intensity={3} color="#fff" position={[-5, 2, 3]} rotation={[0, Math.PI / 2, 0]} scale={[8, 10, 1]} />
+              <Lightformer intensity={2} color="#fff8eb" position={[5, 1, 3]} rotation={[0, -Math.PI / 2, 0]} scale={[6, 10, 1]} />
+            </Environment>
           </Suspense>
         </Canvas>
       )}

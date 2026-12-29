@@ -1,4 +1,5 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import RevealText from "@/components/RevealText";
+import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const About = () => {
@@ -15,6 +16,10 @@ const About = () => {
   }, []);
 
   const { scrollY } = useScroll();
+  const [lettersVisible, setLettersVisible] = useState(false);
+  useMotionValueEvent(scrollY, "change", (value) => {
+    if (value > vh * 0.15 && !lettersVisible) setLettersVisible(true);
+  });
 
   // Scroll mapping: 
   // As the user scrolls from 0 to 100vh (the Hero height), 
@@ -37,7 +42,7 @@ const About = () => {
   const opacity4 = useTransform(scrollY, [vh * 0.3, vh * 0.6], [0, 1]);
 
   return (
-    <section className="h-screen w-full bg-white text-black font-sans px-6 md:px-12 lg:px-16 overflow-hidden flex items-center justify-center relative">
+    <section className="h-screen w-full bg-[var(--surface-paper)] text-[var(--ink)] font-sans px-6 md:px-12 lg:px-16 overflow-hidden flex items-center justify-center relative">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-12 w-full max-w-[1600px] mx-auto">
 
         {/* Left Column: Context Label */}
@@ -45,9 +50,7 @@ const About = () => {
           className="md:col-span-3 lg:col-span-3 pt-2"
           style={{ y: y1, opacity: opacity1 }}
         >
-          <h2 className="font-sans text-xs md:text-sm font-bold uppercase tracking-widest">
-            Sobre o Doutor
-          </h2>
+          <h2 className="font-sans text-xs md:text-sm font-bold uppercase tracking-widest"><RevealText active={lettersVisible} text={"Sobre o Doutor"} /></h2>
         </motion.div>
 
         {/* Right Column: The Data List */}
@@ -55,9 +58,7 @@ const About = () => {
 
           {/* 01. EDUCATION */}
           <motion.div style={{ y: y2, opacity: opacity2 }} className="flex flex-col gap-2">
-            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1">
-              01. Perfil
-            </h3>
+            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1"><RevealText active={lettersVisible} text={"01. Perfil"} /></h3>
             <div className="flex flex-col">
               <p className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
                 Dr. Rafael Monteiro atua de forma estratégica e personalizada
@@ -70,9 +71,7 @@ const About = () => {
 
           {/* 02. EXPERIENCE */}
           <motion.div style={{ y: y3, opacity: opacity3 }} className="flex flex-col gap-2">
-            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1">
-              02. Experiência
-            </h3>
+            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1"><RevealText active={lettersVisible} text={"02. Experiência"} /></h3>
 
             <div className="flex flex-col gap-6">
               {/* Job 1 */}
@@ -99,9 +98,7 @@ const About = () => {
 
           {/* 03. FOCUS */}
           <motion.div style={{ y: y4, opacity: opacity4 }} className="flex flex-col gap-2">
-            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1">
-              03. Filosofia
-            </h3>
+            <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1"><RevealText active={lettersVisible} text={"03. Filosofia"} /></h3>
             <ul className="flex flex-col">
               <li className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
                 Acredito que a advocacia não deve começar no conflito.

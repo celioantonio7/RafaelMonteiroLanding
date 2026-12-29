@@ -1,0 +1,3 @@
+.reveal-text { display: inline; }
+.reveal-word { display: inline-block; white-space: nowrap; }
+.reveal-letter { display: inline-block; transform-origin: center bottom; }

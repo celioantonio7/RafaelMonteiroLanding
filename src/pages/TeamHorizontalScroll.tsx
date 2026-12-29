@@ -1,3 +1,4 @@
+import RevealText from "@/components/RevealText";
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
@@ -51,17 +52,13 @@ const TeamHorizontalScroll = () => {
   const x = useTransform(scrollYProgress, [0, 1], ["0%", isMobile ? "-78%" : "-60%"]); 
 
   return (
-    <section ref={targetRef} className="relative h-[300vh] bg-black text-white w-full">
+    <section ref={targetRef} className="relative h-[300vh] bg-[var(--surface-paper)] text-[var(--ink)] w-full">
       <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
         
         {/* Header Section */}
         <div className="px-6 md:px-16 mb-8 md:mb-12 shrink-0">
-          <h2 className="font-sans text-xs md:text-sm font-bold uppercase tracking-widest text-white/70">
-            Corpo Jurídico
-          </h2>
-          <h3 className="font-sans text-4xl md:text-6xl font-black uppercase tracking-tighter mt-2">
-            A Equipe
-          </h3>
+          <h2 className="font-sans text-xs md:text-sm font-bold uppercase tracking-widest text-black/60"><RevealText text={"Corpo Jurídico"} /></h2>
+          <h3 className="font-sans text-4xl md:text-6xl font-black uppercase tracking-tighter mt-2"><RevealText text={"A Equipe"} /></h3>
         </div>
         
         {/* Horizontal Scrolling Cards */}
@@ -69,7 +66,7 @@ const TeamHorizontalScroll = () => {
           {team.map((member) => (
             <div 
               key={member.id} 
-              className="relative w-[85vw] md:w-[35vw] h-[55vh] md:h-[65vh] shrink-0 group overflow-hidden border border-white/10"
+              className="relative w-[85vw] md:w-[35vw] h-[55vh] md:h-[65vh] shrink-0 group overflow-hidden border border-black/10"
             >
               {/* Overlay that disappears on hover */}
               <div className="absolute inset-0 bg-black/50 z-10 group-hover:bg-black/10 transition-colors duration-700 ease-out" />
@@ -86,7 +83,7 @@ const TeamHorizontalScroll = () => {
                   {member.role}
                 </p>
                 <h4 className="font-sans text-2xl md:text-4xl font-bold tracking-tight text-white mb-2 group-hover:-translate-y-1 transition-transform duration-500">
-                  {member.name}
+                  <RevealText text={member.name} />
                 </h4>
                 
                 {/* Description - reveals on hover for desktop, always slightly visible on mobile but fully visible on hover */}

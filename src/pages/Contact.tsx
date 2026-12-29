@@ -1,3 +1,5 @@
+import RevealText from "@/components/RevealText";
+import Magnetic from "@/components/Magnetic";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
@@ -61,7 +63,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="h-screen w-full bg-white text-black font-sans px-4 md:px-8 lg:px-12 overflow-hidden flex items-center justify-center relative">
+    <section className="min-h-screen w-full bg-[var(--surface-paper)] text-[var(--ink)] font-sans px-4 md:px-8 lg:px-12 py-16 md:py-24 flex items-center justify-center relative">
       <motion.div
         className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-16 max-w-[1400px] w-full mx-auto"
         variants={containerVariants}
@@ -72,16 +74,14 @@ const Contact = () => {
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col justify-between h-full py-2">
           <motion.div variants={itemVariants} className="mb-8 lg:mb-0">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-[0.9] tracking-tight text-left">
-              Agendar <br />
-              Consulta <span className="inline-block ml-2">→</span>
+            <h1 className="text-[clamp(2.5rem,7vw,6rem)] font-black uppercase leading-[0.9] tracking-[-0.055em] text-left">
+              <RevealText text="Agendar" /> <br />
+              <RevealText text="Consulta" delay={0.12} /> <span className="inline-block ml-2">→</span>
             </h1>
           </motion.div>
 
           <motion.div variants={itemVariants} className="mt-8 lg:mt-0 hidden lg:block">
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-4 text-black/60">
-              Fale Conosco
-            </h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest mb-4 text-black/60"><RevealText text={"Fale Conosco"} /></h2>
             <p className="text-base md:text-lg font-normal leading-relaxed text-black/80 max-w-md text-left">
               Converse com o Dr. Rafael Monteiro e entenda quais caminhos jurídicos podem ser adotados para o seu caso.
             </p>
@@ -149,14 +149,14 @@ const Contact = () => {
 
             {/* Submit */}
             <div className="mt-4 flex flex-col gap-2">
-              <button
+              <Magnetic><button
                 type="submit"
                 disabled={status === "sending"}
                 className="group flex items-center gap-3 text-lg font-bold uppercase tracking-wider hover:text-black/70 transition-colors disabled:opacity-50"
               >
                 {status === "sending" ? "Enviando…" : "Enviar Mensagem"}
                 <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
-              </button>
+              </button></Magnetic>
 
               {status === "success" && (
                 <p className="text-sm text-green-600 font-medium">✓ Mensagem enviada! Entraremos em contato em breve.</p>

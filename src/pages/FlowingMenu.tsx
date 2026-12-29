@@ -1,3 +1,4 @@
+import RevealText from "@/components/RevealText";
 import React, { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import './FlowingMenu.css';
@@ -90,7 +91,7 @@ const MenuItem: React.FC<MenuItemData & { speed: number; marqueeBgColor: string;
         onClick={handleTextClick}
       >
         {/* Main Text */}
-        <span className="menu__item-text">{text}</span>
+        <span className="menu__item-text"><RevealText text={text} /></span>
         
         {/* 45 Degree Arrow Icon */}
         <svg 
