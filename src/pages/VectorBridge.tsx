@@ -22,6 +22,7 @@ export default function VectorBridge() {
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const progress = useMotionValue(0);
+  const appearance = useMotionValue(0);
   const [path, setPath] = useState("");
   const length = useRef(0);
 
@@ -44,6 +45,7 @@ export default function VectorBridge() {
     const local = -section.current.getBoundingClientRect().top;
     const expansion = Math.max(0, Math.min(1, local / (h * 1.2)));
     const e = ease(expansion);
+    appearance.set(expansion);
     const sx = 1 + e * (w / 340 - 1), sy = 1 + e * (h / 220 - 1);
     progress.set(Math.max(0, Math.min(1, (local - h * 1.2) / (h * 4))));
     // During the pinned experience these transforms stay constant.
@@ -66,7 +68,7 @@ export default function VectorBridge() {
       </svg>
       <div ref={box} style={{ position: "absolute", top: "50%", left: "50%", width: 340, height: 220, marginLeft: -170, marginTop: -110, background: "var(--surface-paper)", border: "2px solid black", opacity: 0, overflow: "hidden", transformOrigin: "center" }}>
         <div ref={inner} style={{ position: "absolute", top: "50%", left: "50%", width: "100vw", height: "100vh", marginLeft: "-50vw", marginTop: "-50vh", transformOrigin: "center" }}>
-          <SkillsPhilosophy progress={progress} />
+          <SkillsPhilosophy progress={progress} appearance={appearance} />
         </div>
       </div>
     </div>

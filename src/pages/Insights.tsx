@@ -40,7 +40,7 @@ const Insights = () => {
         <div className="bg-white/70 backdrop-blur-xl border border-black/10 rounded-full px-2 py-2 flex items-center shadow-2xl">
           <Link 
             to="/" 
-            className="flex items-center gap-2 px-6 py-2 rounded-full hover:bg-black/5 transition-colors text-black/70 hover:text-black font-medium text-sm"
+            className="button-slide button-slide--accent flex items-center gap-2 px-6 py-2 rounded-full text-black/70 font-medium text-sm"
           >
             <ArrowLeft size={16} />
             Voltar ao Site
@@ -72,7 +72,7 @@ const Insights = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`relative isolate px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-colors duration-300 ${
+              className={`button-slide button-slide--accent relative isolate px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-colors duration-300 ${
                 activeCategory === cat ? 'text-white' : 'text-black/65 hover:text-black'
               }`}
             >

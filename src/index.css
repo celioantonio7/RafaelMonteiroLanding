@@ -9,6 +9,9 @@
 
 @layer base {
   :root {
+    --accent-warm: #ff6500;
+    --accent-warm-strong: #e65b00;
+
     /* Core palette - Pure white and deep black */
     --background: 0 0% 100%;
     --foreground: 0 0% 5%;
@@ -357,3 +360,37 @@
     border-radius: 28px !important;
   }
 }
+
+/* Burnt-orange accents keep the editorial surfaces and animation geometry intact. */
+.practice-section .live-btn-star > .inner-content { display: flex; align-items: center; gap: 10px; }
+.practice-section .live-btn-star svg { color: var(--accent-warm); }
+@media (hover: hover) and (pointer: fine) {
+  .practice-section .scroll-stack-card:hover > .border-gradient-full,
+  .practice-section .live-btn-star:hover > .border-gradient-full { background: var(--accent-warm) !important; }
+  .practice-section .scroll-stack-card:hover { box-shadow: inset 0 0 0 2px var(--accent-warm); }
+  .practice-section .scroll-stack-card:hover .huge-number { color: var(--accent-warm); }
+  .practice-section .live-btn-star:hover > .inner-content { background: var(--accent-warm-strong) !important; }
+  .practice-section .live-btn-star:hover svg { color: #fff; }
+}
+.practice-section .live-btn-star:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 4px; }
+
+/* One sliding-fill treatment for every action, including icon buttons. */
+:where(.button-slide) { position: relative; }
+.button-slide { isolation: isolate; overflow: hidden; transition: color 220ms ease, border-color 220ms ease; }
+.button-slide::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--button-slide-fill, var(--accent-warm)); transform: translate3d(0, 102%, 0); transition: transform 450ms cubic-bezier(.23, 1, .32, 1); pointer-events: none; }
+.button-slide--light { --button-slide-fill: #fff; --button-slide-ink: #111; }
+.button-slide--accent { --button-slide-fill: var(--accent-warm); --button-slide-ink: #fff; }
+.contact-submit { background: var(--accent-warm); color: #fff; padding: 14px 24px; border-radius: 999px; }
+.button-slide:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 4px; }
+.button-slide:disabled { cursor: wait; }
+.button-slide:not(:disabled):focus-visible::before { transform: translate3d(0, 0, 0); }
+.button-slide:not(:disabled):focus-visible { color: var(--button-slide-ink) !important; }
+@media (hover: hover) and (pointer: fine) {
+ .button-slide:not(:disabled):hover::before { transform: translate3d(0, 0, 0); }
+ .button-slide:not(:disabled):hover { color: var(--button-slide-ink) !important; }
+ .hero-button-secondary.button-slide:hover { background-color: var(--accent-warm) !important; border-color: var(--accent-warm); }
+ .difference-next.button-slide:hover { background: #fff; border-color: var(--accent-warm); }
+ .practice-section .live-btn-star:hover > .inner-content.button-slide { background: var(--surface-dark) !important; color: #fff; }
+ .live-btn-star:hover > .button-slide::before { transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .button-slide, .button-slide::before { transition: none; } }

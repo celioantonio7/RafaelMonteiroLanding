@@ -43,7 +43,7 @@ const InsightPost = () => {
         <div className="bg-black/40 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 flex items-center shadow-2xl">
           <Link 
             to="/insights" 
-            className="flex items-center gap-2 px-6 py-2 rounded-full hover:bg-white/10 transition-colors text-white/80 hover:text-white font-medium text-sm"
+            className="button-slide button-slide--accent flex items-center gap-2 px-6 py-2 rounded-full text-white/80 font-medium text-sm"
           >
             <ArrowLeft size={16} />
             Voltar ao Radar

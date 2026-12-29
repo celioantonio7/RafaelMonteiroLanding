@@ -31,7 +31,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
           background: `linear-gradient(45deg, ${color})`,
         }}
       ></div>
-      <div className="inner-content">{children}</div>
+      <div className={`inner-content${Component === "button" ? " button-slide button-slide--accent" : ""}`}>{children}</div>
     </Component>
   );
 };

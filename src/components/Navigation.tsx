@@ -106,7 +106,7 @@ const Navigation = () => {
       >
         <Magnetic><button
           onClick={() => setOpen((v) => !v)}
-          className="flex flex-col items-center justify-center gap-[5px] w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/70 backdrop-blur-md transition-colors duration-300 relative"
+          className="button-slide button-slide--accent flex flex-col items-center justify-center gap-[5px] w-14 h-14 md:w-16 md:h-16 rounded-full bg-black/70 backdrop-blur-md transition-colors duration-300 relative"
           style={{
             boxShadow: "0 0 0 1px rgba(255, 255, 255, 0.6)",
             WebkitFontSmoothing: "antialiased",
@@ -188,7 +188,7 @@ const Navigation = () => {
                       
                       {/* Bloco de Cor que se abre (Cortina) */}
                       <span 
-                        className="absolute inset-0 bg-[#4246ce] text-white flex items-center whitespace-nowrap overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.1,0.5,0.5,1)] [clip-path:polygon(0_50%,100%_50%,100%_50%,0_50%)] group-hover:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]"
+                        className="absolute inset-0 bg-[var(--accent-warm)] text-white flex items-center whitespace-nowrap overflow-hidden transition-all duration-[450ms] ease-[cubic-bezier(0.1,0.5,0.5,1)] [clip-path:polygon(0_50%,100%_50%,100%_50%,0_50%)] group-hover:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]"
                       >
                         {item.label}
                       </span>

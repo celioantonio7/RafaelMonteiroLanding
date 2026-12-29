@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useReducedMotion, motion, type MotionValue } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useMotionValueEvent, useReducedMotion, useTransform, useAnimationControls, motion, type MotionValue } from "framer-motion";
+import RevealText from "@/components/RevealText";
 import "./SkillsPhilosophy.css";
 
 const lawyers = [
@@ -10,15 +11,44 @@ const lawyers = [
 ];
 const labels = ["Atuação", "Especialidade", "Abordagem", "Sobre", "Foco"];
 
-export default function SkillsPhilosophy({ progress }: { progress: MotionValue<number> }) {
+function DifferenceBubble({ active, row }: { active: number; row: number }) {
+  const [displayed, setDisplayed] = useState(active);
+  const [fading, setFading] = useState(false);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (active === displayed) { setFading(false); return; }
+    if (reduced) { setDisplayed(active); return; }
+    setFading(true);
+    const timer = window.setTimeout(() => { setDisplayed(active); setFading(false); }, 220 + row * 40);
+    return () => window.clearTimeout(timer);
+  }, [active, displayed, reduced, row]);
+  return <div className={`difference-bubble-text${fading ? " is-changing" : ""}`}>
+    <small>{labels[row]}</small><p>{lawyers[displayed].facts[row]}</p>
+  </div>;
+}
+
+export default function SkillsPhilosophy({ progress, appearance }: { progress: MotionValue<number>; appearance: MotionValue<number> }) {
   const [active, setActive] = useState(0);
   const [size, setSize] = useState({ width: 1440, height: 900 });
   const root = useRef<HTMLElement>(null);
   const lockedUntil = useRef(0);
   const activeRef = useRef(0);
   const reduced = useReducedMotion();
+  const [entered, setEntered] = useState(false);
+  const portraitPulse = useAnimationControls();
+  const entrance = useTransform(appearance, [.75, 1], [0, 1]);
+  const departure = useTransform(progress, [.94, 1], [0, 1]);
+  const sceneOpacity = useTransform(() => entrance.get() * (1 - departure.get()));
+  const sceneY = useTransform(() => reduced ? 0 : (1 - entrance.get()) * 20 - departure.get() * 60);
+  const headingY = useTransform(() => reduced ? 0 : (1 - entrance.get()) * 16 - departure.get() * 40);
+  const lineDraw = useTransform(appearance, [.8, 1], [0, 1]);
+  useMotionValueEvent(appearance, "change", value => { if (value > .8) setEntered(true); });
+  useEffect(() => {
+    if (!reduced) portraitPulse.start({ scale: [1, 1.12, 1], transition: { duration: .6, ease: "easeInOut" } });
+  }, [active, reduced, portraitPulse]);
   const choose = (index: number) => { activeRef.current = index; setActive(index); };
   useMotionValueEvent(progress, "change", value => {
+    if (value > .003) setEntered(true);
     if (performance.now() < lockedUntil.current) return;
     const current = activeRef.current;
     // Small deadband prevents repeated swaps when a wheel/touch gesture settles at a boundary.
@@ -49,36 +79,41 @@ export default function SkillsPhilosophy({ progress }: { progress: MotionValue<n
   const current = lawyers[active];
 
   return <section ref={root} className="difference-experience" data-stage={active} aria-label="Diferenciais e atuação da equipe">
-    <header className="difference-heading"><p>Diferenciais</p><h2>Seu próximo passo merece<br className="difference-mobile-break" /> uma decisão segura.</h2></header>
+    <div className="difference-heading-position">
+      <motion.header className="difference-heading" style={{ opacity: sceneOpacity, y: headingY }}>
+        <p><RevealText text="Diferenciais" active={entered} /></p>
+        <h2><RevealText text="Seu próximo passo merece" active={entered} delay={.08} /><br className="difference-mobile-break" /> <RevealText text="uma decisão segura." active={entered} delay={.18} /></h2>
+      </motion.header>
+    </div>
+    <motion.div className="difference-scene" style={{ opacity: sceneOpacity, y: sceneY }}>
+
     <svg className="difference-connections" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       {!mobile && tops.map((top, i) => {
         const x = bx + bw, y = top + heights[i] / 2, end = nx - radius, mid = (x + 22 + end) / 2;
-        return <g key={i}><path d={`M ${x} ${y} H ${x + 22} C ${mid} ${y}, ${mid} ${ny}, ${end} ${ny}`} /><circle cx={x} cy={y} r="2.5" /></g>;
+        return <g key={i}><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${x} ${y} H ${x + 22} C ${mid} ${y}, ${mid} ${ny}, ${end} ${ny}`} /><circle cx={x} cy={y} r="2.5" /></g>;
       })}
-      {mobile && <g><path d={`M ${w / 2} ${tops[4] + heights[4] + 6} C ${w / 2} ${tops[4] + heights[4] + 60}, ${nx} ${ny - 120}, ${nx} ${ny - radius}`} /><circle cx={w / 2} cy={tops[4] + heights[4] + 6} r="3" /></g>}
-      <path d={mobile ? `M ${nx + radius} ${ny} L ${cx} ${ny}` : `M ${nx + radius} ${ny} C ${nx + 140} ${ny}, ${cx - 80} ${ny}, ${cx} ${ny}`} />
+      {mobile && <g><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${w / 2} ${tops[4] + heights[4] + 6} C ${w / 2} ${tops[4] + heights[4] + 60}, ${nx} ${ny - 120}, ${nx} ${ny - radius}`} /><circle cx={w / 2} cy={tops[4] + heights[4] + 6} r="3" /></g>}
+      <motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={mobile ? `M ${nx + radius} ${ny} L ${cx} ${ny}` : `M ${nx + radius} ${ny} C ${nx + 140} ${ny}, ${cx - 80} ${ny}, ${cx} ${ny}`} />
       {!mobile && <circle cx={cx} cy={ny} r="3" />}
     </svg>
     {labels.map((label, i) => <div key={label} className="difference-bubble" style={{ left: bx, top: tops[i], width: bw, height: heights[i] }}>
-      {lawyers.map((lawyer, j) => <div key={lawyer.name} className="difference-bubble-text" aria-hidden={j !== active}
-        style={{ opacity: j === active ? 1 : 0, transform: `translateX(${j === active || reduced ? 0 : -10}px)`, transitionDelay: `${i * .04}s` }}>
-        <small>{label}</small><p>{lawyer.facts[i]}</p>
-      </div>)}
+      <DifferenceBubble active={active} row={i} />
     </div>)}
     <div className="difference-node" style={{ left: nx, top: ny, width: radius * 2, height: radius * 2 }}>
       <div className="difference-halo" aria-hidden="true" /><div className="difference-node-disc" />
-      <div className="difference-portraits">{lawyers.map((lawyer, i) => <img key={lawyer.image} src={`${import.meta.env.BASE_URL}${lawyer.image}`} alt={i === active ? lawyer.name : ""} aria-hidden={i !== active} style={{ opacity: i === active ? 1 : 0, transform: `scale(${i === active ? 1.02 : .96})` }} />)}</div>
+      <motion.div className="difference-portraits" animate={portraitPulse}>{lawyers.map((lawyer, i) => <img key={lawyer.image} src={`${import.meta.env.BASE_URL}${lawyer.image}`} alt={i === active ? lawyer.name : ""} aria-hidden={i !== active} style={{ opacity: i === active ? 1 : 0, transform: `scale(${i === active ? 1.02 : .96})` }} />)}</motion.div>
     </div>
     <span className="difference-count" style={{ left: mobile ? 20 : cx, top: mobile ? h * .93 : cy - 30 }}>0{active + 1} / 04 · {current.initials}</span>
     <div className="difference-deck" style={{ left: cx, top: cy, width: tile, height: tile }}>
       {lawyers.map((lawyer, i) => <article className="difference-tile" key={lawyer.name} aria-hidden={i !== active}
         style={{ opacity: i === active ? 1 : 0, transform: `translateY(${reduced ? 0 : (i - active) * (mobile ? 30 : 40)}px) scale(${i === active || mobile ? 1 : .9})` }}>
-        <div className="difference-monogram" style={{ color: lawyer.color }} aria-hidden="true">{lawyer.initials}</div>
+        <div className="difference-monogram" style={{ color: "var(--accent-warm)" }} aria-hidden="true">{lawyer.initials}</div>
         <h3>{lawyer.name}</h3><p>{lawyer.specialty}</p>
       </article>)}
     </div>
-    <button className="difference-next" style={{ left: w * .5 - 22, top: h * (mobile ? .93 : .9) - 22 }} aria-label="Ver próximo advogado"
+    <button className="difference-next button-slide button-slide--accent" style={{ left: w * .5 - 22, top: h * (mobile ? .93 : .9) - 22 }} aria-label="Ver próximo advogado"
       onClick={() => { lockedUntil.current = performance.now() + 2500; choose((activeRef.current + 1) % 4); }}>›</button>
+    </motion.div>
     <div className="difference-progress" aria-hidden="true"><motion.div style={{ scaleX: progress }} /></div>
   </section>;
 }

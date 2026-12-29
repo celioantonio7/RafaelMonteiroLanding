@@ -152,7 +152,7 @@ const Contact = () => {
               <Magnetic><button
                 type="submit"
                 disabled={status === "sending"}
-                className="group flex items-center gap-3 text-lg font-bold uppercase tracking-wider hover:text-black/70 transition-colors disabled:opacity-50"
+                className="button-slide button-slide--light contact-submit group flex items-center gap-3 text-lg font-bold uppercase tracking-wider disabled:opacity-50"
               >
                 {status === "sending" ? "Enviando…" : "Enviar Mensagem"}
                 <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
