@@ -31,14 +31,15 @@ export default function HeroTitle({ name }: { name: string }) {
       context.fontKerning = "none";
       setSizes(["ADVOGADO", name.toUpperCase()].map(text => {
         const width = context.measureText(text).width - text.length * 3.5;
-        return Math.min(element.clientWidth / width * 97, innerWidth * .154, 300);
+        return Math.min(element.clientWidth / width * 97, innerWidth * .154, innerHeight * .25, 300);
       }));
     };
     fit();
     document.fonts.ready.then(fit);
     const observer = new ResizeObserver(fit);
     observer.observe(element);
-    return () => { live = false; observer.disconnect(); };
+    window.addEventListener("resize", fit, { passive: true });
+    return () => { live = false; observer.disconnect(); window.removeEventListener("resize", fit); };
   }, [name]);
 
   return <h1 ref={ref} className="hero-word hero-title">

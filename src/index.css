@@ -394,3 +394,15 @@
  .live-btn-star:hover > .button-slide::before { transform: translate3d(0, 0, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .button-slide, .button-slide::before { transition: none; } }
+
+.navigation-overlay { overflow-y: auto; overscroll-behavior: contain; }
+.navigation-overlay > * { flex-shrink: 0; }
+@media (max-height: 600px) {
+ .navigation-overlay { justify-content: flex-start; gap: 24px; }
+ .navigation-overlay nav > div { padding-block: 10px; }
+ .navigation-overlay nav .text-5xl { font-size: clamp(28px, 6vh, 44px); }
+}
+@media (hover: none), (pointer: coarse) {
+ .button-slide:not(:disabled):active::before { transform: translate3d(0, 0, 0); }
+ .button-slide:not(:disabled):active { color: var(--button-slide-ink) !important; }
+}
