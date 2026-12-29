@@ -1,11 +1,13 @@
 import RevealText from "@/components/RevealText";
 import Magnetic from "@/components/Magnetic";
-import { useEffect, useRef, useCallback, useState } from "react";
+import { useEffect, useRef, useCallback, useState, lazy, Suspense } from "react";
 import { useLenis } from "lenis/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import StarBorder from "../components/StarBorder";
 import './ScrollStack.css';
+
+const Antigravity = lazy(() => import("@/components/reactbits/Antigravity"));
 
 const projects = [
   {
@@ -355,7 +357,7 @@ const SelectedWorks = () => {
           kineticWheel.style.transform = `rotate(${targetRotation}deg)`;
         }
       } else {
-        kineticWheel.style.display = 'block';
+        kineticWheel.style.display = 'none';
         kineticWheel.style.opacity = '0';
         kineticWheel.style.visibility = 'hidden';
         if (isMobile) {
@@ -487,6 +489,13 @@ const SelectedWorks = () => {
         opacity: 0,
         willChange: 'transform, opacity',
       }}>
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1 }}>
+          <Suspense fallback={null}>
+            <Antigravity count={isMobile ? 220 : 550} color="#FF6500" lightMode particleSize={1.6}
+              magnetRadius={18} ringRadius={16} ambient={0.35} opacity={0.65}
+              maxDevicePixelRatio={1.5} clickBurst={false} />
+          </Suspense>
+        </div>
         {isMobile ? (
           <svg viewBox="0 0 1500 2000" className="w-full h-full" style={{ overflow: 'visible' }}>
             <defs>

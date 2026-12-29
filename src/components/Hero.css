@@ -401,3 +401,9 @@
  .hero-intro-description { font-size: 12px; }
  .hero-metrics { padding-inline: 12px; }
 }
+
+/* Fill the mobile hero with the statue while retaining space below the title. */
+@media (max-width: 767px) and (min-height: 601px) {
+ .hero-statue { top: 24%; bottom: calc(var(--hero-cta-bottom) + 56px + 18px + 80px + 55px); width: 116%; }
+ .hero-statue > div { top: 0; height: 145%; }
+}

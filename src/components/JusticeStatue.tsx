@@ -50,7 +50,7 @@ function Model({ motion, onReady }: { motion: RefObject<StatueMotion>; onReady: 
   });
 
   return (
-    <group name="justice-statue" ref={group} position={[isNarrow ? 0.42 : 0, -0.78, 0]} scale={framing.scale * (isNarrow ? 0.9 : 1)} rotation={[0, 0, 0]} dispose={null}>
+    <group name="justice-statue" ref={group} position={[isNarrow ? 0.42 : 0, -0.78, 0]} scale={framing.scale * (isNarrow ? 1.05 : 1)} rotation={[0, 0, 0]} dispose={null}>
       <group position={framing.center}><primitive object={model} /></group>
     </group>
   );

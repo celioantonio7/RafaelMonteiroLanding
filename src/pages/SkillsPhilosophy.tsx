@@ -90,9 +90,9 @@ export default function SkillsPhilosophy({ progress, appearance }: { progress: M
     <svg className="difference-connections" viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       {!mobile && tops.map((top, i) => {
         const x = bx + bw, y = top + heights[i] / 2, end = nx - radius, mid = (x + 22 + end) / 2;
-        return <g key={i}><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${x} ${y} H ${x + 22} C ${mid} ${y}, ${mid} ${ny}, ${end} ${ny}`} /><circle cx={x} cy={y} r="2.5" /></g>;
+        return <g key={i}><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${end} ${ny} C ${mid} ${ny}, ${mid} ${y}, ${x + 22} ${y} H ${x}`} /><circle cx={x} cy={y} r="2.5" /></g>;
       })}
-      {mobile && <g><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${w / 2} ${tops[4] + heights[4] + 6} C ${w / 2} ${tops[4] + heights[4] + 60}, ${nx} ${ny - 120}, ${nx} ${ny - radius}`} /><circle cx={w / 2} cy={tops[4] + heights[4] + 6} r="3" /></g>}
+      {mobile && <g><motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={`M ${nx} ${ny - radius} C ${nx} ${ny - 120}, ${w / 2} ${tops[4] + heights[4] + 60}, ${w / 2} ${tops[4] + heights[4] + 6}`} /><circle cx={w / 2} cy={tops[4] + heights[4] + 6} r="3" /></g>}
       <motion.path style={{ pathLength: reduced ? 1 : lineDraw }} d={mobile ? `M ${nx + radius} ${ny} L ${cx} ${ny}` : `M ${nx + radius} ${ny} C ${nx + 140} ${ny}, ${cx - 80} ${ny}, ${cx} ${ny}`} />
       {!mobile && <circle cx={cx} cy={ny} r="3" />}
     </svg>
