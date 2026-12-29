@@ -34,7 +34,7 @@ export default function Hero({ name }: { name: string }) {
         <Suspense fallback={null}><LightPillar topColor="#FF6500" bottomColor="#FF9A3C" lightMode mixBlendMode="multiply"
           quality="low" resolution={0.16} detail={2} intensity={1.1} glowAmount={0.004} rotationSpeed={0.12} pillarRotation={52}
           pillarWidth={2.4} pillarHeight={0.22} bloom={0} noiseIntensity={0.06} fade={0}
-          interactive={false} clickPulse={true} intro={false} paused={!inView || !!reduced} /></Suspense>
+          interactive={false} clickPulse={true} idleShimmer intro={false} paused={!inView || !!reduced} /></Suspense>
       </div>
       <HeroTitle name={name} />
 

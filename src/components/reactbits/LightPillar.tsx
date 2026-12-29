@@ -14,6 +14,7 @@ export interface LightPillarProps {
   flow?: number;
   interactive?: boolean;
   clickPulse?: boolean;
+  idleShimmer?: boolean;
   glowAmount?: number;
   bloom?: number;
   pillarWidth?: number;
@@ -41,6 +42,7 @@ interface Settings {
   flow: number;
   interactive: boolean;
   clickPulse: boolean;
+  idleShimmer: boolean;
   glowAmount: number;
   bloom: number;
   pillarWidth: number;
@@ -159,6 +161,7 @@ uniform float uFade;
 uniform float uReveal;
 uniform float uFlare;
 uniform vec4 uPulses[3];
+uniform vec2 uIdleShimmer;
 out vec4 outColor;
 
 vec3 tap(vec2 uv) {
@@ -222,6 +225,8 @@ void main() {
     float offset = (axis - pulse.x) / 0.24;
     boost += exp(-offset * offset) * pulse.y;
   }
+  float shimmer = (axis - uIdleShimmer.x) / 0.32;
+  boost += exp(-shimmer * shimmer) * uIdleShimmer.y;
   float head = (axis - uReveal + 0.35) / 0.3;
   boost += exp(-head * head) * uFlare;
   float lum = max(col.r, max(col.g, col.b));
@@ -302,6 +307,7 @@ const LightPillar = ({
   flow = 1,
   interactive = true,
   clickPulse = true,
+  idleShimmer = false,
   glowAmount = 0.002,
   bloom = 0.5,
   pillarWidth = 3.0,
@@ -333,6 +339,7 @@ const LightPillar = ({
     flow,
     interactive,
     clickPulse,
+    idleShimmer,
     glowAmount: Math.max(0, glowAmount),
     bloom: Math.max(0, bloom),
     pillarWidth: Math.max(0.05, pillarWidth),
@@ -425,6 +432,7 @@ const LightPillar = ({
     const pulseData = new Float32Array(12);
     const state = {
       clock: 0,
+      idleClock: 0,
       intro: settingsRef.current.intro && !reduce ? 0 : 1,
       touch: 0,
       spin: 0,
@@ -510,6 +518,12 @@ const LightPillar = ({
       const span = view.width / view.height + 1.2;
       gl.uniform1f(c.uReveal, state.intro >= 1 ? 1e4 : -span + rise * (span * 2 + 1.2));
       gl.uniform1f(c.uFlare, state.intro >= 1 ? 0 : (1 - rise) * 1.3 * Math.min(1, state.intro * 8));
+      // A soft sweep every seven seconds, separate from the full-strength click pulses.
+      const phase = (state.idleClock + 1) % 7;
+      const progress = Math.min(1, phase / 3.5);
+      const shimmerStrength = s.idleShimmer && !reduce && pulses.length === 0
+        ? Math.sin(progress * Math.PI) * 0.38 : 0;
+      gl.uniform2f(c.uIdleShimmer, -span + progress * span * 2, shimmerStrength);
       gl.uniform4fv(c.uPulses, pulseData);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -543,6 +557,8 @@ const LightPillar = ({
       if (last) tune((now - last) / 1000);
       last = now;
       const running = !s.paused && !reduce && s.rotationSpeed !== 0;
+      const shimmering = s.idleShimmer && !s.paused && !reduce;
+      if (shimmering) state.idleClock += dt;
       if (running) state.clock += dt * 0.96 * s.rotationSpeed;
       if (!s.intro || reduce) state.intro = 1;
       else if (state.intro < 1) state.intro = Math.min(1, state.intro + dt / INTRO_SECONDS);
@@ -567,7 +583,7 @@ const LightPillar = ({
         pulses.length > 0 ||
         Math.abs(aim * 1.4 - state.spin) > 0.0005 ||
         Math.abs((engaged ? 1 : 0) - state.touch) > 0.002;
-      if (running || settling) raf = requestAnimationFrame(frame);
+      if (running || shimmering || settling) raf = requestAnimationFrame(frame);
       else last = 0;
     };
 
