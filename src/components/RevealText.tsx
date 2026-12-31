@@ -3,14 +3,15 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import "./RevealText.css";
 
 /** Word wrappers preserve natural line breaks while letters enter in sequence. */
-export default function RevealText({ text, className = "", active, delay = 0 }: {
+export default function RevealText({ text, className = "", active, delay = 0, amount = 0.65 }: {
   text: string;
   className?: string;
   active?: boolean;
   delay?: number;
+  amount?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.65 });
+  const inView = useInView(ref, { once: true, amount });
   const reduced = useReducedMotion();
   const visible = active ?? inView;
   const letters = Array.from(text).length;

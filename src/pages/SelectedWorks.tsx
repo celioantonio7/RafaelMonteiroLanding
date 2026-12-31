@@ -459,7 +459,7 @@ const SelectedWorks = () => {
           <div className="marquee-selected-works__track">
             {[0, 1, 2, 3].map((blockIndex) => (
               <div key={blockIndex} className="marquee-selected-works__segment" aria-hidden={blockIndex > 0 ? "true" : undefined}>
-                <span className="marquee-selected-works__text"><RevealText text="Áreas de Atuação" /></span>
+                <span className="marquee-selected-works__text"><RevealText text="Áreas de Atuação" amount={0.05} /></span>
                 <span className="marquee-selected-works__dash">—</span>
               </div>
             ))}
