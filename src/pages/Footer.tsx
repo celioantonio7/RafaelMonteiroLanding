@@ -81,7 +81,7 @@ const Footer = () => {
               href="mailto:contato@monteiroadvocacia.com.br"
               className="font-sans text-xs md:text-sm font-medium uppercase tracking-wide hover:underline underline-offset-4 decoration-1 w-fit flex items-center gap-1 mt-2"
             >
-              Email ↗
+              E-mail ↗
             </a>
             <a
               href="https://wa.me/5511999990000"

@@ -6,7 +6,7 @@ const team = [
   {
     id: 1,
     name: "Dr. Rafael Monteiro",
-    role: "Sócio-Fundador",
+    role: "Sócio-fundador",
     description: "Visão estratégica e mais de 15 anos de atuação em contencioso de alta complexidade corporativa.",
     image: `${import.meta.env.BASE_URL}t1.webp`
   },
@@ -20,7 +20,7 @@ const team = [
   {
     id: 3,
     name: "Dr. Arthur Lemos",
-    role: "Head de Contratos",
+    role: "Responsável de Contratos",
     description: "Foco rigoroso na mitigação de riscos estruturais e segurança jurídica para grandes contas.",
     image: `${import.meta.env.BASE_URL}t3.webp`
   },

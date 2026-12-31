@@ -14,7 +14,7 @@ const projects = [
     id: "001",
     title: "Direito Empresarial",
     stack: "Monteiro Advocacia",
-    description: "Assessoria jurídica contenciosa e consultiva estratégica voltada para o mercado corporativo. Focamos na mitigação de riscos, estruturação societária, recuperação de crédito, e mediação de conflitos empresariais com alta eficiência para garantir o pleno funcionamento do seu negócio.",
+    description: "Assessoria jurídica contenciosa e consultiva estratégica voltada para o mercado corporativo. Focamos na mitigação de riscos, estruturação societária, recuperação de crédito e mediação de conflitos empresariais com alta eficiência para garantir o pleno funcionamento do seu negócio.",
     links: { live: "#", code: "#" },
     image: `${import.meta.env.BASE_URL}p1.webp`,
     bgColor: "#0a0a0a", // Preto
@@ -70,7 +70,7 @@ const projects = [
     id: "004",
     title: "Direito Imobiliário",
     stack: "Monteiro Advocacia",
-    description: "Consultoria e assessoria completa em transações imobiliárias de alto valor. Desde a due diligence, confecção de contratos de compra e venda, usucapião, até a resolução de conflitos condominiais e locatícios, garantindo total transparência e segurança do seu patrimônio imobiliário.",
+    description: "Consultoria e assessoria completa em transações imobiliárias de alto valor. Desde a due diligence, elaboração de contratos de compra e venda, usucapião, até a resolução de conflitos condominiais e locatícios, garantindo total transparência e segurança do seu patrimônio imobiliário.",
     links: { live: "#", code: "#" },
     image: `${import.meta.env.BASE_URL}p4.webp`,
     bgColor: "#b7950b", // Amarelo

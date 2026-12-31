@@ -60,11 +60,11 @@ const About = () => {
           <motion.div style={{ y: y2, opacity: opacity2 }} className="flex flex-col gap-2">
             <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1"><RevealText active={lettersVisible} text={"01. Perfil"} /></h3>
             <div className="flex flex-col">
-              <p className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
-                Dr. Rafael Monteiro atua de forma estratégica e personalizada
+              <p className="font-sans text-base md:text-lg font-bold leading-tight tracking-tight">
+                Dr. Rafael Monteiro atua de forma estratégica e personalizada,
               </p>
-              <p className="font-sans text-xl md:text-2xl lg:text-3xl font-normal text-black/70 leading-tight tracking-tight">
-                Buscando compreender profundamente cada situação antes de definir o caminho jurídico mais adequado.
+              <p className="font-sans text-base md:text-lg font-normal text-black/70 leading-tight tracking-tight">
+                buscando compreender profundamente cada situação antes de definir o caminho jurídico mais adequado.
               </p>
             </div>
           </motion.div>
@@ -76,20 +76,20 @@ const About = () => {
             <div className="flex flex-col gap-6">
               {/* Job 1 */}
               <div>
-                <p className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
+                <p className="font-sans text-base md:text-lg font-bold leading-tight tracking-tight">
                   Monteiro Advocacia
                 </p>
-                <p className="font-sans text-xl md:text-2xl lg:text-3xl font-normal text-black/70 leading-tight tracking-tight">
-                  Sócio-Fundador (15 anos)
+                <p className="font-sans text-base md:text-lg font-normal text-black/70 leading-tight tracking-tight">
+                  Sócio-fundador (mais de 15 anos)
                 </p>
               </div>
 
               {/* Job 2 */}
               <div>
-                <p className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
-                  Atendimento de Alta Complexidade
+                <p className="font-sans text-base md:text-lg font-bold leading-tight tracking-tight">
+                  Atendimento de alta complexidade
                 </p>
-                <p className="font-sans text-xl md:text-2xl lg:text-3xl font-normal text-black/70 leading-tight tracking-tight">
+                <p className="font-sans text-base md:text-lg font-normal text-black/70 leading-tight tracking-tight">
                   Defesa dos interesses do cliente
                 </p>
               </div>
@@ -100,10 +100,10 @@ const About = () => {
           <motion.div style={{ y: y4, opacity: opacity4 }} className="flex flex-col gap-2">
             <h3 className="font-sans text-xs md:text-sm font-bold uppercase tracking-wide opacity-100 mb-1"><RevealText active={lettersVisible} text={"03. Filosofia"} /></h3>
             <ul className="flex flex-col">
-              <li className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
+              <li className="font-sans text-base md:text-lg font-bold leading-tight tracking-tight">
                 Acredito que a advocacia não deve começar no conflito.
               </li>
-              <li className="font-sans text-xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
+              <li className="font-sans text-base md:text-lg font-bold leading-tight tracking-tight">
                 Ela deve começar na prevenção.
               </li>
             </ul>

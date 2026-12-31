@@ -4,9 +4,9 @@ import RevealText from "@/components/RevealText";
 import "./SkillsPhilosophy.css";
 
 const lawyers = [
-  { name: "Dr. Rafael Monteiro", initials: "RM", image: "t1.webp", specialty: "Sócio-Fundador", color: "#8c795a", facts: ["Sócio-Fundador", "Contencioso corporativo", "Visão estratégica", "Mais de 15 anos de atuação em contencioso de alta complexidade corporativa.", "Estratégia jurídica alinhada ao cenário e aos interesses de cada cliente."] },
+  { name: "Dr. Rafael Monteiro", initials: "RM", image: "t1.webp", specialty: "Sócio-fundador", color: "#8c795a", facts: ["Sócio-fundador", "Contencioso corporativo", "Visão estratégica", "Mais de 15 anos de atuação em contencioso de alta complexidade corporativa.", "Estratégia jurídica alinhada ao cenário e aos interesses de cada cliente."] },
   { name: "Dra. Helena Valença", initials: "HV", image: "t2.webp", specialty: "Direito Empresarial", color: "#525f67", facts: ["Sócia — Direito Empresarial", "Fusões e aquisições", "Análise técnica e planejamento", "Especialista em fusões, aquisições e estruturação societária.", "Estruturação societária com atenção aos riscos e às oportunidades do negócio."] },
-  { name: "Dr. Arthur Lemos", initials: "AL", image: "t3.webp", specialty: "Contratos", color: "#746d58", facts: ["Head de Contratos", "Segurança contratual", "Prevenção e precisão", "Foco rigoroso na mitigação de riscos estruturais e segurança jurídica para grandes contas.", "Contratos claros e bem estruturados para proteger relações de longo prazo."] },
+  { name: "Dr. Arthur Lemos", initials: "AL", image: "t3.webp", specialty: "Contratos", color: "#746d58", facts: ["Responsável de Contratos", "Segurança contratual", "Prevenção e precisão", "Foco rigoroso na mitigação de riscos estruturais e segurança jurídica para grandes contas.", "Contratos claros e bem estruturados para proteger relações de longo prazo."] },
   { name: "Dra. Beatriz Alcântara", initials: "BA", image: "t4.webp", specialty: "Direito Civil", color: "#66576b", facts: ["Associada Sênior — Direito Civil", "Conflitos patrimoniais", "Diálogo e negociação", "Atuação na resolução de conflitos patrimoniais e negociações de alta complexidade.", "Caminhos jurídicos para decisões patrimoniais mais seguras."] },
 ];
 const labels = ["Atuação", "Especialidade", "Abordagem", "Sobre", "Foco"];

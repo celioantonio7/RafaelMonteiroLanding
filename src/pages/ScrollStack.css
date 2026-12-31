@@ -115,7 +115,7 @@
 
 .huge-number {
   font-family: 'Inter', sans-serif;
-  font-size: 5rem;
+  font-size: 1rem;
   font-weight: 900;
   line-height: 0.8;
   color: #fff;
@@ -238,7 +238,7 @@
   }
 
   .huge-number {
-    font-size: 3rem;
+    font-size: 1rem;
   }
 
   .label {
@@ -282,7 +282,7 @@
 
 @media (max-width: 480px) {
   .huge-number {
-    font-size: 2.5rem;
+    font-size: 1rem;
   }
 
   .label {
